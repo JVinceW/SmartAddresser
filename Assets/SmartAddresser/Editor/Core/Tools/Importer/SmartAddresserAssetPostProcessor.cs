@@ -7,6 +7,7 @@ using SmartAddresser.Editor.Foundation.AddressableAdapter;
 using SmartAddresser.Editor.Foundation.AssetDatabaseAdapter;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
+using UnityEngine;
 
 namespace SmartAddresser.Editor.Core.Tools.Importer
 {
@@ -20,12 +21,13 @@ namespace SmartAddresser.Editor.Core.Tools.Importer
         )
         {
             var addressableSettings = AddressableAssetSettingsDefaultObject.Settings;
-            var beforeHash = addressableSettings.currentHash;
 
             // Check this because AddressableAssetSettingsDefaultObject.Settings may be null at this point when the Library folder is deleted.
             if (addressableSettings == null)
                 return;
 
+            // For the fresh project, after installed, when there is no addressable setup yet, this will spam null exception on every refresh.
+            var beforeHash = addressableSettings.currentHash;
             if (!ShouldProcess(importedAssetPaths, deletedAssetPaths, movedAssetPaths, movedFromAssetPaths))
                 return;
 
